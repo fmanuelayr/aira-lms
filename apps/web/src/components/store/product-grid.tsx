@@ -1,0 +1,4 @@
+import { Link } from 'react-router';
+import { ArrowUpRight } from 'lucide-react';
+import type { ProductListItem } from '@/api/ecommerce-api';
+export function ProductGrid({products}:{products:ProductListItem[]}){return <>{!products.length?<p className="notice">Estamos preparando nuevas propuestas de formación. Vuelve pronto.</p>:<div className="product-grid">{products.map((p,i)=><article className="product-card" key={p.id}><Link to={`/producto/${p.url_handle}`}><div className="product-art">{p.image?<img src={p.image} width={600} height={400} loading="lazy" alt={p.title}/>:<span>{String(i+1).padStart(2,'0')}</span>}</div><span className="eyebrow">FORMACIÓN · DESARROLLO HUMANO</span><h2>{p.title}</h2><div className="product-price"><span>{p.price_formatted} · {p.currency.toUpperCase()}</span><span>Ver propuesta <ArrowUpRight size={15}/></span></div></Link></article>)}</div>}</>}
