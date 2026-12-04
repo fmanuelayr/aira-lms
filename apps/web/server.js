@@ -5,6 +5,8 @@ import compression from 'compression';
 import express from 'express';
 import morgan from 'morgan';
 
+process.on('uncaughtException', (e) => { console.error('[fatal]', e); process.exit(1); });
+process.on('unhandledRejection', (e) => { console.error('[fatal]', e); process.exit(1); });
 process.env.NODE_ENV ??= 'production';
 
 const port = Number(process.env.PORT ?? 3000);
