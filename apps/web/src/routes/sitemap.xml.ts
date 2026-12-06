@@ -7,7 +7,7 @@ type SitemapEntry = {
 	lastmod?: string;
 };
 
-const STATIC_PATHS = ['/', '/formacion', '/planes', '/privacidad'];
+const STATIC_PATHS = ['/', '/formacion', '/planes', '/pilares-del-nuevo-tiempo', '/privacidad'];
 
 function escapeXml(value: string): string {
 	return value

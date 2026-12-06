@@ -176,3 +176,25 @@
 @media(max-width:800px){.campus-band{padding:18px 18px 0}.campus-band-top{margin-bottom:14px}.campus-band-user-meta{display:none}.campus-content{padding:28px 18px 60px}.campus-tab span{display:none}.campus-tab{padding:13px 14px}}
 @media(max-width:680px){.campus-stats{grid-template-columns:1fr}.campus-form-grid{grid-template-columns:1fr}.campus-greet{flex-direction:column}.campus-resume-body{flex-direction:column;align-items:flex-start}.campus-avatar-row{flex-direction:column;align-items:flex-start}.campus-table{min-width:0}.campus-table thead{display:none}.campus-table tr{display:block;padding:14px 0;border-bottom:1px solid var(--cb-line)}.campus-table td{display:flex;justify-content:space-between;gap:12px;border:0;padding:6px 18px}.campus-table td:before{content:attr(data-label);font-size:10px;letter-spacing:.5px;text-transform:uppercase;color:var(--cb-muted);font-weight:600}.campus-table td:empty:before,.campus-table td[data-label=""]:before{content:""}}
 
+
+/* ===== Landing: Pilares del Nuevo Tiempo ===== */
+.pilares-hero{margin:0 20px;background:var(--dark);color:var(--paper);padding:110px 42px 90px}
+.pilares-hero h1{font-size:clamp(46px,6.4vw,96px);letter-spacing:-4px;margin:26px 0 0}
+.pilares-hero h1>span{color:var(--yellow)}
+.pilares-lead{font-size:15px;line-height:1.85;color:#ededdf;margin-top:30px;max-width:560px}
+.pilares-by{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:#bfc0b4;margin-top:22px}
+.pilares-actions{display:flex;align-items:center;gap:32px;flex-wrap:wrap;margin-top:36px}
+.pilares-ghost{color:var(--paper);border-bottom-color:var(--paper);margin-top:0}
+.pilares-watch-head{display:grid;grid-template-columns:1.13fr 1fr;gap:10%;align-items:end;margin-bottom:40px}
+.pilares-watch-head p{font-size:14px;line-height:1.85;color:var(--soft);max-width:420px}
+.pilares-video{margin-bottom:0}
+.pilares-video-empty{display:grid;place-items:center;color:var(--paper);font-size:13px;letter-spacing:.5px}
+.pilares-gift{background:#e7dfca}
+.pilares-gift .section-label span:last-child{color:#6c7040}
+.pilares-gift-grid{display:grid;grid-template-columns:1.13fr 1fr;gap:10%}
+.pilares-gift-grid .lead{font-size:20px;line-height:1.6;margin:0 0 18px;letter-spacing:-.5px}
+.pilares-gift-grid p:not(.lead){font-size:13px;line-height:1.85;color:var(--soft);max-width:460px}
+.pilares-download{margin-top:28px}
+.pilares-next{border-top:1px solid var(--line)}
+.pilares-next p{font-size:14px;line-height:1.85;color:var(--soft);margin-top:16px;max-width:460px}
+@media(max-width:800px){.pilares-hero{margin:0 12px;padding:90px 24px 70px}.pilares-hero h1{letter-spacing:-2.6px}.pilares-watch-head,.pilares-gift-grid{grid-template-columns:1fr;gap:24px}.pilares-actions{gap:22px}}

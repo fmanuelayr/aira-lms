@@ -5,6 +5,7 @@ export default [
  route('formacion', 'routes/formacion.tsx'),
  route('planes', 'routes/planes.tsx'),
  route('membresia', 'routes/membresia.tsx'),
+ route('pilares-del-nuevo-tiempo', 'routes/pilares-del-nuevo-tiempo.tsx'),
  route('campus', 'routes/campus.tsx', [
 	 index('routes/campus.index.tsx'),
 	 route('formacion', 'routes/campus.formacion.tsx'),
