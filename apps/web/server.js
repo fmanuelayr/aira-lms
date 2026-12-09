@@ -4,6 +4,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import compression from 'compression';
 import express from 'express';
 import morgan from 'morgan';
+import { pocketbaseProxy } from './pocketbase-proxy.js';
 
 process.env.NODE_ENV ??= 'production';
 
@@ -19,6 +20,8 @@ async function start() {
 	const httpServer = createServer(app);
 
 	app.disable('x-powered-by');
+	// Antes de compression(): el canal en tiempo real (SSE) no se puede comprimir.
+	app.use('/hcgi/platform', pocketbaseProxy());
 	app.use(compression());
 	app.use((request, response, next) => {
 		if (URL.canParse(request.url, REQUEST_URL_BASE)) {
