@@ -20,6 +20,7 @@ export default [
  route('checkout/success', 'routes/checkout.success.tsx'),
  route('checkout/cancelled', 'routes/checkout.cancelled.tsx'),
  route('login', 'routes/login.tsx'),
+ route('restablecer-contrasena', 'routes/restablecer-contrasena.tsx'),
  route('cuenta', 'routes/cuenta.tsx'),
  route('admin', 'routes/admin.tsx'),
  route('creador', 'routes/creador.tsx'),
