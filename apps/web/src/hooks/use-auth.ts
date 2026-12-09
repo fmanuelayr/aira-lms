@@ -3,7 +3,7 @@ import pb from '@/lib/pocketbase-client';
 
 /**
  * Session state for the signed-in PocketBase user: user, isAuthed, isLoading,
- * login, signup, logout. No provider to mount — every caller reads the same
+ * login, loginWithGoogle, signup, logout. No provider to mount — every caller reads the same
  * `pb.authStore`.
  *
  * The JWT is persisted in localStorage, which the server cannot read, so the
@@ -43,6 +43,7 @@ export function useAuth() {
 
 				return pb.collection('users').authWithPassword(email, password);
 			},
+			loginWithGoogle: () => pb.collection('users').authWithOAuth2({ provider: 'google' }),
 			logout: () => pb.authStore.clear(),
 		}),
 		[user, isLoading],

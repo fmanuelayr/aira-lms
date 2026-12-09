@@ -198,3 +198,8 @@
 .pilares-next{border-top:1px solid var(--line)}
 .pilares-next p{font-size:14px;line-height:1.85;color:var(--soft);margin-top:16px;max-width:460px}
 @media(max-width:800px){.pilares-hero{margin:0 12px;padding:90px 24px 70px}.pilares-hero h1{letter-spacing:-2.6px}.pilares-watch-head,.pilares-gift-grid{grid-template-columns:1fr;gap:24px}.pilares-actions{gap:22px}}
+
+/* ===== Ingreso con Google ===== */
+.auth-or{text-align:center;font-size:11px;letter-spacing:1.5px;color:var(--soft);margin:18px 0 0}
+.auth-box .btn-google{margin-top:12px;background:var(--paper);color:var(--ink);border-color:var(--ink)}
+.auth-box .btn-google:hover{background:var(--yellow);color:var(--ink)}

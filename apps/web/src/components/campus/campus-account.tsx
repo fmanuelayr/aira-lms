@@ -24,7 +24,8 @@ export function CampusAccount() {
 		}
 		setBusy(true);
 		try {
-			await pb.collection('users').update(user.id, { password: newPass, oldPassword: oldPass });
+			await pb.collection('users').update(user.id, { password: newPass, passwordConfirm: confirmPass, oldPassword: oldPass });
+			await pb.collection('users').authWithPassword(user.email, newPass);
 			setStatus({ kind: 'ok', msg: 'Tu contraseña se actualizó correctamente.' });
 			setOldPass(''); setNewPass(''); setConfirmPass('');
 		} catch {
