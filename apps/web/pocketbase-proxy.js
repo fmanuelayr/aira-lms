@@ -68,6 +68,26 @@ export function pocketbaseProxy() {
 				headers,
 			},
 			(upstreamResponse) => {
+				// Fin del login con Google: PocketBase redirige a su panel interno (que acá no se sirve).
+				// En su lugar mostramos una página mínima que cierra sola la ventana emergente.
+				if (request.url.startsWith('/api/oauth2-redirect') && [301, 302, 303, 307, 308].includes(upstreamResponse.statusCode ?? 0)) {
+					const failed = String(upstreamResponse.headers.location ?? '').includes('oauth2-redirect-failure');
+
+					upstreamResponse.resume();
+					response
+						.status(200)
+						.set('Cache-Control', 'no-store')
+						.type('html')
+						.send(
+							'<!doctype html><html lang="es"><meta charset="utf-8"><title>FRANCISCOMAYR</title>' +
+							'<body style="font-family:system-ui,sans-serif;text-align:center;padding:48px 16px">' +
+							(failed ? '<p>No se pudo completar el ingreso. Cerrá esta ventana e intentá de nuevo.</p>' : '<p>Listo. Ya podés cerrar esta ventana.</p>') +
+							'<script>window.close()</script></body></html>',
+						);
+
+					return;
+				}
+
 				const outHeaders = {};
 
 				for (const [name, value] of Object.entries(upstreamResponse.headers)) {
