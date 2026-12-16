@@ -22,6 +22,7 @@ export default [
  route('login', 'routes/login.tsx'),
  route('restablecer-contrasena', 'routes/restablecer-contrasena.tsx'),
  route('cuenta', 'routes/cuenta.tsx'),
+ route('cuenta/compras/:id', 'routes/cuenta.compras.$id.tsx'),
  route('admin', 'routes/admin.tsx'),
  route('creador', 'routes/creador.tsx'),
  route('privacidad', 'routes/privacidad.tsx'),
