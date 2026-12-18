@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
-import { ArrowUpRight, Eye, Pencil, Plus, Trash2 } from 'lucide-react';
+import { Eye, Pencil, Plus, Trash2 } from 'lucide-react';
 import type { RecordModel } from 'pocketbase';
 import pb from '@/lib/pocketbase-client';
 import { CourseEditor } from './course-editor';
@@ -163,7 +163,7 @@ export function CourseStudio({ user, mode }: { user: RecordModel; mode: StudioMo
 			</section>
 
 			{status && <p className="success-message" role="status">{status}</p>}
-			<Link to="/cuenta" className="back-link">← Volver a mi espacio <ArrowUpRight size={14} /></Link>
+			<Link to="/cuenta" className="back-link">← Volver a mi espacio</Link>
 		</>
 	);
 }

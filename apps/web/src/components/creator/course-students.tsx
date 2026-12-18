@@ -103,7 +103,7 @@ export function CourseStudents({ course, mode }: { course: Course; mode: StudioM
 					<form className="studio-new-module" onSubmit={enroll}>
 						<select value={pick} onChange={e => setPick(e.target.value)}>
 							<option value="">Seleccionar persona</option>
-							{users.map(u => <option key={u.id} value={u.id}>{u.name || u.email} — {u.email}</option>)}
+							{users.map(u => <option key={u.id} value={u.id}>{[u.name, u.email].filter(Boolean).join(' — ') || 'Usuario sin nombre'}</option>)}
 						</select>
 						<button className="btn studio-btn" disabled={busy || !pick}>Inscribir</button>
 					</form>
