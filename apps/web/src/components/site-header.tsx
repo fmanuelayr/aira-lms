@@ -26,8 +26,6 @@ export function SiteHeader() {
       <a onClick={menu.close} href="/#propuestas">Propuestas</a>
       <Link to="/formacion" onClick={menu.close}>Formación</Link>
       <Link to="/pilares-del-nuevo-tiempo" onClick={menu.close}>Masterclass</Link>
-      <Link to="/planes" onClick={menu.close}>Membresía</Link>
-      <Link to="/creador" onClick={menu.close}>Área de creador</Link>
-      <Link to="/login" onClick={menu.close}>Ingresar</Link></nav>}
+      <Link to="/planes" onClick={menu.close}>Membresía</Link></nav>}
   </header>;
 }
