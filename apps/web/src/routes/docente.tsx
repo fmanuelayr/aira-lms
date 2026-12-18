@@ -3,7 +3,7 @@ import type { Route } from './+types/docente';
 import { requireAuth } from '@/lib/require-auth';
 import { pocketbaseClient } from '@/lib/pocketbase-client';
 import { seo } from '@/lib/seo';
-import { TeacherPanel } from '@/components/campus/teacher-panel';
+import { CourseStudio } from '@/components/creator/course-studio';
 
 export async function clientLoader() {
 	const user = requireAuth();
@@ -35,5 +35,5 @@ export function meta({ matches, location }: Route.MetaArgs) {
 }
 
 export default function Docente({ loaderData }: Route.ComponentProps) {
-	return <main className="page-rail"><TeacherPanel user={loaderData.user} /></main>;
+	return <main className="page-rail"><CourseStudio user={loaderData.user} mode={loaderData.user.role === 'admin' ? 'admin' : 'teacher'} /></main>;
 }

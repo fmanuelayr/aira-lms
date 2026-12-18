@@ -87,7 +87,7 @@ export function AiraAdmin() {
 
 			<section className="admin-panel">
 				<h2>Cursos de la academia</h2>
-				{!courses.length && <p>No hay cursos creados todavía. Crea cursos desde el panel de docente o la base de datos.</p>}
+				{!courses.length && <p>No hay cursos creados todavía. Créalos desde el Área de creador (/creador).</p>}
 				<table className="admin-table">
 					<thead><tr><th>Curso</th><th>Docente</th><th>Estado</th><th>Acción</th></tr></thead>
 					<tbody>

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
-import { ArrowUpRight, BadgeCheck, GraduationCap, LogOut, PenLine, Presentation, Receipt, Settings, UserRound } from 'lucide-react';
+import { ArrowUpRight, BadgeCheck, GraduationCap, LogOut, PenLine, Receipt, Settings, UserRound } from 'lucide-react';
 import type { RecordModel } from 'pocketbase';
 import { useAuth } from '@/hooks/use-auth';
 import { pocketbaseClient } from '@/lib/pocketbase-client';
@@ -93,7 +93,6 @@ export function AccountContent({ user }: { user: RecordModel }) {
 						<Link className="account-menu-item" to="/membresia"><BadgeCheck size={16} /> Membresía <ArrowUpRight size={14} /></Link>
 						{user.role === 'admin' && <Link className="account-menu-item" to="/admin"><Settings size={16} /> Administración <ArrowUpRight size={14} /></Link>}
 						{user.role === 'admin' && <Link className="account-menu-item" to="/creador"><PenLine size={16} /> Área de creador <ArrowUpRight size={14} /></Link>}
-						{user.role === 'admin' && <Link className="account-menu-item" to="/docente"><Presentation size={16} /> Panel docente <ArrowUpRight size={14} /></Link>}
 
 						<button
 							className="account-menu-item account-logout"

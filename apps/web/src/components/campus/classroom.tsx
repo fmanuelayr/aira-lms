@@ -96,7 +96,7 @@ export function Classroom({ user, slug }: { user: RecordModel; slug: string }) {
 				const [mods, less, res, prog] = await Promise.all([
 					pb.collection('aira_modules').getFullList({ filter: pb.filter('course = {:cid}', { cid: c.id }), sort: 'order' }),
 					pb.collection('aira_lessons').getFullList({ filter: pb.filter('course = {:cid}', { cid: c.id }), sort: 'order' }),
-					pb.collection('aira_resources').getFullList({ filter: pb.filter('course = {:cid}', { cid: c.id }), sort: 'created' }),
+					pb.collection('aira_resources').getFullList({ filter: pb.filter('course = {:cid} && resource_type != "gift"', { cid: c.id }), sort: 'created' }),
 					pb.collection('aira_lesson_progress').getFullList({
 						filter: pb.filter('student = {:sid} && course = {:cid}', { sid: user.id, cid: c.id }),
 					}),
