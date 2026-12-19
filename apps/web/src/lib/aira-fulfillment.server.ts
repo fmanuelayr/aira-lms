@@ -142,7 +142,7 @@ const resolveCourses = async (items: AiraWebhookItem[] = []): Promise<{ id: stri
 	for (const productId of productIds) {
 		const course = await findFirstAdmin<{ id: string; title: string }>(
 			'aira_courses',
-			pocketbaseAdmin.filter('ecommerce_product_id = {:pid}', { pid: productId }),
+			pocketbaseAdmin.filter('ecommerce_product_id = {:pid} || extra_product_ids ~ {:pid}', { pid: productId }),
 		).catch(() => null);
 
 		if (course && !found.some(c => c.id === course.id)) {

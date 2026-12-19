@@ -71,7 +71,7 @@ export function CourseStudents({ course, mode }: { course: Course; mode: StudioM
 		<>
 			<section className="admin-panel">
 				<h2>{active} {active === 1 ? 'alumno activo' : 'alumnos activos'}</h2>
-				{!enrollments.length && <p>Todavía no hay inscritos. Quien compre el producto vinculado quedará inscrito automáticamente.</p>}
+				{!enrollments.length && <p>Todavía no hay inscritos. Cuando alguien compre el curso en la tienda, verifica el pago e inscríbelo aquí abajo.</p>}
 				{!!enrollments.length && (
 					<table className="admin-table">
 						<thead><tr><th>Alumno</th><th>Inscripción</th><th>Avance</th><th>Última actividad</th>{mode === 'admin' && <th />}</tr></thead>

@@ -18,6 +18,7 @@ export type Course = RecordModel & {
 	status: 'draft' | 'published' | 'archived';
 	order: number;
 	ecommerce_product_id: string;
+	extra_product_ids: string;
 };
 
 export type Module = RecordModel & { title: string; description: string; order: number; course: string };

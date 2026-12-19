@@ -33,5 +33,6 @@ export default [
 	route('api/ecommerce/subscriptions', 'routes/api.ecommerce.subscriptions.ts'),
 	route('api/ecommerce/subscriptions/manage', 'routes/api.ecommerce.subscriptions.manage.ts'),
 	route('api/aira/fulfill-order', 'routes/api.aira.fulfill-order.ts'),
+	route('api/aira/store-image', 'routes/api.aira.store-image.ts'),
 	route('api/*', 'routes/api.$.ts'),
 ] satisfies RouteConfig;

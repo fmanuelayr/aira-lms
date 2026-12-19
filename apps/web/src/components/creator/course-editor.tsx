@@ -6,6 +6,7 @@ import pb from '@/lib/pocketbase-client';
 import { getProducts, type ProductListItem } from '@/api/ecommerce-api';
 import { embedUrl } from '@/lib/aira-campus';
 import { CourseContent } from './course-content';
+import { isCourseProduct } from './store-connector';
 import { CourseGift } from './course-gift';
 import { CourseStudents } from './course-students';
 import { type Course, type StudioMode, STATUS_LABEL, errorMessage, slugify } from './studio-types';
@@ -34,23 +35,25 @@ export function CourseEditor({ mode, course, teacherId, onBack, onCreated, onSav
 
 	return (
 		<>
-			<button className="back-link studio-back" onClick={onBack}>← Todos los cursos</button>
-			<header className="page-heading studio-heading">
-				<span className="eyebrow">{isNew ? 'NUEVO CURSO' : `CURSO · ${(STATUS_LABEL[course.status] || course.status).toUpperCase()}`}</span>
-				<h1>{isNew ? 'Nuevo curso.' : course.title}</h1>
+			<button className="campus-link studio-back" onClick={onBack}>← Todos los cursos</button>
+			<header className="campus-page-head studio-editor-head">
+				<div>
+					<span className="campus-eyebrow">{isNew ? 'NUEVO CURSO' : `CURSO · ${(STATUS_LABEL[course.status] || course.status).toUpperCase()}`}</span>
+					<h1>{isNew ? 'Nuevo curso' : course.title}</h1>
+				</div>
 				{!isNew && (
-					<Link className="text-link" to={`/campus/curso/${course.slug}`}><Eye size={14} /> Ver como alumno</Link>
+					<Link className="campus-btn campus-btn-ghost campus-btn-sm" to={`/campus/curso/${course.slug}`}><Eye size={14} /> Ver como alumno</Link>
 				)}
 			</header>
 
 			{isNew ? (
 				<>
-					<p className="notice">Empieza por los datos básicos. Al guardar se crea el curso como borrador y se habilitan las imágenes, las clases y el obsequio.</p>
+					<p className="campus-hint studio-intro">Empieza por los datos básicos. Al guardar se crea el curso como borrador y se habilitan las imágenes, las clases y el obsequio.</p>
 					<CourseDetails mode={mode} course={null} teacherId={teacherId} onCreated={onCreated} onSaved={onSaved} />
 				</>
 			) : (
 				<>
-					<nav className="studio-tabs" aria-label="Secciones del curso">
+					<nav className="studio-subtabs" aria-label="Secciones del curso">
 						{TABS.map(t => (
 							<button key={t.id} className={tab === t.id ? 'is-active' : ''} aria-current={tab === t.id ? 'page' : undefined} onClick={() => setTab(t.id)}>{t.label}</button>
 						))}
@@ -82,7 +85,7 @@ function CourseDetails({ mode, course, teacherId, onCreated, onSaved }: {
 		description: course?.description || '',
 		teacher: course?.teacher || (mode === 'teacher' ? teacherId : ''),
 		category: course?.category || '',
-		ecommerce_product_id: course?.ecommerce_product_id || '',
+		products: [course?.ecommerce_product_id, ...(course?.extra_product_ids || '').split(',')].map(s => (s || '').trim()).filter(Boolean),
 		status: course?.status || 'draft',
 		order: course?.order || 0,
 	});
@@ -97,7 +100,9 @@ function CourseDetails({ mode, course, teacherId, onCreated, onSaved }: {
 		if (mode !== 'admin') return;
 		pb.collection('aira_teachers').getFullList<Teacher>({ expand: 'user' }).then(setTeachers).catch(() => {});
 		pb.collection('aira_categories').getFullList<Category>({ sort: 'order,name' }).then(setCategories).catch(() => {});
-		getProducts({ limit: 100, sort_by: 'order', order: 'ASC' }).then(r => setProducts(r.products)).catch(() => {});
+		getProducts({ limit: 100, sort_by: 'order', order: 'ASC' })
+			.then(r => setProducts(r.products.filter(isCourseProduct)))
+			.catch(() => {});
 	}, [mode]);
 
 	const set = <K extends keyof typeof form>(key: K, value: (typeof form)[K]) => setForm(f => ({ ...f, [key]: value }));
@@ -115,7 +120,8 @@ function CourseDetails({ mode, course, teacherId, onCreated, onSaved }: {
 		};
 		if (mode === 'admin') {
 			data.teacher = form.teacher;
-			data.ecommerce_product_id = form.ecommerce_product_id;
+			data.ecommerce_product_id = form.products[0] || '';
+			data.extra_product_ids = form.products.slice(1).join(',');
 		}
 		if (!data.slug) { setStatus('El curso necesita un título.'); return; }
 		setBusy(true); setStatus('');
@@ -154,16 +160,23 @@ function CourseDetails({ mode, course, teacherId, onCreated, onSaved }: {
 
 				{mode === 'admin' && (
 					<>
-						<label>Producto de la tienda
-							<select value={form.ecommerce_product_id} onChange={e => set('ecommerce_product_id', e.target.value)}>
-								<option value="">Sin vincular (nadie puede comprarlo)</option>
-								{products.map(p => <option key={p.id} value={p.id}>{p.title}</option>)}
-								{form.ecommerce_product_id && !products.some(p => p.id === form.ecommerce_product_id) && (
-									<option value={form.ecommerce_product_id}>Producto {form.ecommerce_product_id}</option>
-								)}
-							</select>
-							<small className="studio-hint">Quien compra este producto queda inscrito en el curso automáticamente. El precio y el pago se gestionan en la tienda de Hostinger.</small>
-						</label>
+						<fieldset className="studio-products">
+							<legend>Productos de la tienda</legend>
+							{!products.length && <small className="studio-hint">No encontramos productos en la tienda.</small>}
+							{products.map(p => (
+								<label key={p.id} className="consent-label">
+									<input type="checkbox" checked={form.products.includes(p.id)} onChange={e => set('products', e.target.checked ? [...form.products, p.id] : form.products.filter(id => id !== p.id))} />
+									{p.title}
+								</label>
+							))}
+							{form.products.filter(id => !products.some(p => p.id === id)).map(id => (
+								<label key={id} className="consent-label">
+									<input type="checkbox" checked onChange={() => set('products', form.products.filter(x => x !== id))} />
+									Producto {id} (ya no está en la tienda)
+								</label>
+							))}
+							<small className="studio-hint">El producto con el que se vende este curso en la página Formación. Si tiene dos planes (normal y premium), marca ambos. La tienda todavía no avisa de las compras: después de verificar el pago, inscribe al alumno en la pestaña Alumnos.</small>
+						</fieldset>
 						<label>Docente
 							<select value={form.teacher} onChange={e => set('teacher', e.target.value)}>
 								<option value="">Sin docente asignado</option>

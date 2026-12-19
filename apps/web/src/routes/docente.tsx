@@ -35,5 +35,5 @@ export function meta({ matches, location }: Route.MetaArgs) {
 }
 
 export default function Docente({ loaderData }: Route.ComponentProps) {
-	return <main className="page-rail"><CourseStudio user={loaderData.user} mode={loaderData.user.role === 'admin' ? 'admin' : 'teacher'} /></main>;
+	return <CourseStudio user={loaderData.user} mode={loaderData.user.role === 'admin' ? 'admin' : 'teacher'} />;
 }

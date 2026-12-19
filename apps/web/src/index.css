@@ -312,3 +312,64 @@ body:has(.account-page){background:#fff}
 .studio-progress{width:120px;height:5px;background:var(--line);margin-bottom:5px}.studio-progress span{display:block;height:100%;background:var(--ink)}
 .studio-legacy p{margin:0 0 12px}
 @media(max-width:800px){.studio-module{padding:16px}.studio-module-head{flex-direction:column}.studio-toolbar{flex-direction:column;align-items:start}}
+
+/* Panel de cursos con la estética del campus (.studio-shell envuelve /creador y /docente) */
+.studio-shell .campus-content{margin:0 auto}
+.studio-brand{background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.studio-shell .campus-tab{cursor:pointer}
+.studio-dot{font-style:normal;font-size:10px;font-weight:700;background:var(--cb-gold);color:var(--cb-nav);border-radius:10px;padding:1px 7px;margin-left:2px}
+.studio-shell .campus-greet{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.studio-shell .campus-greet h1{font-size:clamp(28px,3.2vw,40px);letter-spacing:-1.3px;margin-top:10px}
+.studio-shell .campus-greet p{font-size:14px;color:var(--cb-muted);margin-top:10px;max-width:560px}
+.studio-banner{display:flex;align-items:center;gap:14px;background:var(--cb-gold-soft);border:1px solid var(--cb-gold);border-radius:var(--cb-radius);padding:16px 20px;margin-bottom:24px;color:var(--cb-ink)}
+.studio-banner p{flex:1;font-size:13px;line-height:1.5;margin:0}
+.studio-shell .campus-success,.studio-shell .campus-error{margin-bottom:20px}
+.studio-course .campus-card-cover{border:0;padding:0;cursor:pointer;width:100%}
+.campus-card-badge.is-published{background:var(--cb-gold);color:var(--cb-nav)}
+.campus-card-badge.is-archived{background:#5b6b7d}
+.studio-meta{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--cb-muted);margin-top:8px}.studio-meta svg:nth-of-type(2){margin-left:10px}
+.studio-shell .studio-warn{display:block;color:#9b2c2c;font-size:11px;margin-top:10px}
+.studio-card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.studio-card-quiet{display:flex;gap:16px;margin-top:12px;padding-top:12px;border-top:1px solid var(--cb-line)}
+.studio-quiet{background:none;border:0;padding:0;font-size:12px;color:var(--cb-muted);cursor:pointer;display:inline-flex;align-items:center;gap:5px}.studio-quiet:hover{color:var(--cb-ink)}.studio-quiet.is-danger:hover{color:#9b2c2c}
+.studio-product-linked p{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:#2f7a52;margin:14px 0 8px}.studio-product-linked .campus-link{background:none;border:0;padding:0;cursor:pointer}
+.studio-product-actions{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.studio-link-row{display:flex;gap:8px}.studio-link-row select{flex:1;min-width:0;border:1px solid var(--cb-line);border-radius:10px;padding:8px 10px;font-size:12px;background:var(--cb-card);color:var(--cb-ink)}
+.studio-others{margin-top:36px}
+/* Editor */
+.studio-back{background:none;border:0;padding:0;cursor:pointer;margin-bottom:18px}
+.studio-editor-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.studio-intro{margin-bottom:18px}
+.studio-subtabs{display:flex;gap:6px;flex-wrap:wrap;background:var(--cb-card);border:1px solid var(--cb-line);border-radius:12px;padding:6px;margin-bottom:24px;width:fit-content;max-width:100%}
+.studio-subtabs button{background:none;border:0;border-radius:8px;padding:9px 16px;font-size:13px;font-weight:500;color:var(--cb-muted);cursor:pointer;white-space:nowrap}
+.studio-subtabs button:hover{color:var(--cb-ink)}.studio-subtabs button.is-active{background:var(--cb-nav);color:#fff}
+/* Las secciones del editor reutilizan las clases del sitio: aquí toman el aspecto del campus */
+.studio-shell .admin-panel{background:var(--cb-card);border:1px solid var(--cb-line);border-radius:var(--cb-radius);padding:28px;margin:0 0 24px}
+.studio-shell .admin-panel h2{font-size:18px;letter-spacing:-.5px;margin:0 0 6px;display:flex;align-items:baseline;gap:8px}.studio-shell .admin-panel h2 small{font-size:12px;color:var(--cb-muted);font-weight:500}
+.studio-shell .account-form{display:flex;flex-direction:column;gap:18px;max-width:680px}
+.studio-shell .account-form>label:not(.consent-label),.studio-shell .account-form label.studio-file{display:flex;flex-direction:column;gap:7px;font-size:12px;font-weight:600;color:var(--cb-ink);margin:0}
+.studio-shell input:not([type=checkbox]):not([type=file]),.studio-shell textarea,.studio-shell select{border:1px solid var(--cb-line);background:var(--cb-card);border-radius:10px;padding:12px 14px;font-size:14px;font-weight:400;color:var(--cb-ink);min-height:46px;width:100%;font-family:inherit}
+.studio-shell input:focus,.studio-shell textarea:focus,.studio-shell select:focus{outline:0;border-color:var(--cb-gold);box-shadow:0 0 0 3px var(--cb-gold-soft)}
+.studio-shell .consent-label{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;color:var(--cb-ink)}.studio-shell .consent-label input{width:16px;height:16px;accent-color:var(--cb-nav)}
+.studio-shell .studio-hint{color:var(--cb-muted);font-weight:400}
+.studio-shell .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;align-self:flex-start;background:var(--cb-gold);color:var(--cb-nav);border:1px solid var(--cb-gold);padding:11px 20px;border-radius:10px;font-size:13px;font-weight:600;min-height:44px}
+.studio-shell .btn:hover{background:#a78955}.studio-shell .btn:disabled{opacity:.6}
+.studio-shell .text-link{display:inline-flex;align-items:center;gap:5px;background:none;border:0;padding:4px 0;margin:0;font-size:12px;font-weight:600;color:var(--cb-gold);cursor:pointer}.studio-shell .text-link:hover{color:var(--cb-ink)}.studio-shell .text-link:disabled{color:var(--cb-line);cursor:default}
+.studio-shell .success-message{background:var(--cb-gold-soft);color:#6c5526;border:1px solid var(--cb-gold);border-radius:10px;padding:12px 16px;font-size:13px;margin:0 0 20px}
+.studio-shell .error-message{color:#9b2c2c;font-size:12px}
+.studio-shell .notice{background:var(--cb-bg);border:1px solid var(--cb-line);border-radius:10px;color:var(--cb-muted)}
+.studio-shell .material{background:var(--cb-card);border:1px solid var(--cb-line);border-radius:12px;padding:20px}
+.studio-shell .admin-table{width:100%;border-collapse:collapse;font-size:13px}.studio-shell .admin-table th{text-align:left;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--cb-muted);padding:12px;border-bottom:1px solid var(--cb-line)}.studio-shell .admin-table td{padding:14px 12px;border-bottom:1px solid var(--cb-line);vertical-align:middle}.studio-shell .admin-table small{color:var(--cb-muted)}
+.studio-shell .studio-module{border:1px solid var(--cb-line);border-radius:12px;background:var(--cb-card)}
+.studio-shell .studio-module .eyebrow{color:var(--cb-gold);font-weight:600;font-size:10px;letter-spacing:1.6px}
+.studio-shell .studio-lessons>li{border-top:1px solid var(--cb-line)}.studio-shell .studio-lessons>li.is-open{background:var(--cb-bg);border-radius:8px}
+.studio-shell .studio-lesson-editor{border-top:1px dashed var(--cb-line)}
+.studio-shell .studio-pill{border-color:var(--cb-line);color:var(--cb-muted)}.studio-shell .studio-pill.is-preview{border-color:var(--cb-gold);color:#8a6d2f}
+.studio-shell .studio-cover,.studio-shell .studio-gallery img{border-radius:10px;border-color:var(--cb-line)}.studio-shell .studio-gallery-add{border-radius:10px;border-color:var(--cb-gold);color:#8a6d2f;background:var(--cb-gold-soft)}
+.studio-shell .studio-video{border-radius:10px;overflow:hidden}
+.studio-shell .studio-progress{background:var(--cb-line);border-radius:4px;overflow:hidden}.studio-shell .studio-progress span{background:var(--cb-gold)}
+.studio-shell .studio-upload input,.studio-shell .studio-new-module input,.studio-shell .studio-new-module select{min-height:44px}
+.studio-products{border:1px solid var(--cb-line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;margin:0}.studio-products legend{font-size:12px;font-weight:600;padding:0 6px}
+.studio-legacy{border-radius:var(--cb-radius)}
+@media(max-width:800px){.studio-shell .admin-panel{padding:20px}.studio-banner{flex-direction:column;align-items:flex-start}.studio-link-row{flex-direction:column}}
+.studio-shell .campus-card-cover .campus-card-badge{font-family:inherit;font-size:10px;letter-spacing:.5px;color:#fff;line-height:1.4}.studio-shell .campus-card-cover .campus-card-badge.is-published{color:var(--cb-nav)}

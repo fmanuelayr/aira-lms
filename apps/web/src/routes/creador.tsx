@@ -39,5 +39,5 @@ export function meta({ matches, location }: Route.MetaArgs) {
 }
 
 export default function Creador({ loaderData }: Route.ComponentProps) {
-	return <main className="page-rail"><CourseStudio user={loaderData.user} mode="admin" /></main>;
+	return <CourseStudio user={loaderData.user} mode="admin" />;
 }
