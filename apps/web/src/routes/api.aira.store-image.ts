@@ -7,6 +7,9 @@ import { apiError, withApi } from '@/lib/api.server';
  * imágenes desde otro dominio, así que el panel las pide aquí para subirlas como
  * portada o galería del curso. Solo acepta imágenes de ese CDN: no es un proxy
  * abierto.
+ *
+ * Se sirve en /tienda-imagen y no bajo /api: en Hostinger las rutas /api/* no
+ * llegan a esta aplicación.
  */
 const ALLOWED_PREFIX = 'https://cdn.zyrosite.com/cdn-ecommerce/';
 const MAX_BYTES = 10 * 1024 * 1024;

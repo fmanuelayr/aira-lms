@@ -44,7 +44,7 @@ function htmlToText(html: string): string {
 /** Descarga una imagen de la tienda (vía el servidor propio) como File. */
 async function storeImage(url: string, index: number): Promise<File | null> {
 	try {
-		const res = await fetch(`/api/aira/store-image?url=${encodeURIComponent(url)}`);
+		const res = await fetch(`/tienda-imagen?url=${encodeURIComponent(url)}`);
 		if (!res.ok) return null;
 		const blob = await res.blob();
 		const ext = blob.type === 'image/png' ? 'png' : blob.type === 'image/webp' ? 'webp' : 'jpg';
