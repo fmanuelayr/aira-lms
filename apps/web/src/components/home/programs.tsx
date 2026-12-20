@@ -1,3 +1,4 @@
+import { Words } from '@/components/motion/words';
 import { ArrowUpRight } from 'lucide-react';
 
 const programs = [
@@ -35,7 +36,7 @@ export function Programs() {
 				<span>IMPACTO HUMANO, RESULTADOS REALES</span>
 			</div>
 			<div className="program-heading">
-				<h2>Programas para<br />organizaciones.</h2>
+				<h2 data-words><Words text="Programas para" /><br /><span className="soft-text"><Words text="organizaciones." /></span></h2>
 				<p>Ofertas diseñadas para empresas, equipos e instituciones que buscan un impacto humano real y sostenible. Cada programa se adapta al contexto y a los objetivos de cada organización.</p>
 			</div>
 			<div className="program-list">

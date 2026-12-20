@@ -15,6 +15,7 @@ import { CartProvider } from '@/hooks/use-ecommerce-cart';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 import { CookieBanner } from '@/components/cookie-banner';
+import { SiteMotion } from '@/components/motion/site-motion';
 
 export const links: Route.LinksFunction = () => [
 	{ rel: 'stylesheet', href: stylesheet, precedence: 'default' },
@@ -78,7 +79,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
-	return <><SiteHeader /><Outlet /><SiteFooter /></>;
+	return <><SiteHeader /><Outlet /><SiteFooter /><SiteMotion /></>;
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {

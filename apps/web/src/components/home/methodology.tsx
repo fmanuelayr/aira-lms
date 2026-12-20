@@ -1,3 +1,4 @@
+import { Words } from '@/components/motion/words';
 import { ArrowUpRight } from 'lucide-react';
 
 const phases = [
@@ -35,16 +36,18 @@ export function Methodology() {
 				<span>DE LA CONSCIENCIA A LA PRÁCTICA</span>
 			</div>
 			<div className="methodology-grid">
-				<h2>De la consciencia<br />a la <span className="soft-text">acción concreta.</span></h2>
+				<h2 data-words><Words text="De la consciencia" /><br /><Words text="a la " /><span className="soft-text"><Words text="acción concreta." /></span></h2>
 				<div>
 					<p className="lead">Nuestra metodología traduce el desarrollo de la consciencia en herramientas prácticas que se integran en la vida cotidiana y en el trabajo de las organizaciones.</p>
 					<p>No se trata de teoría, sino de una forma de mirar, decidir y actuar que produce cambios sostenibles en las personas y en los equipos.</p>
 					<a className="text-link" href="#programas">Ver programas para organizaciones <ArrowUpRight size={17} /></a>
 				</div>
 			</div>
-			<div className="phase-strip">
+			<div className="phase-strip" data-progress>
+				<span className="phase-track" aria-hidden="true"><i /></span>
 				{phases.map((p) => (
-					<div className="phase" key={p.num}>
+					<div className="phase" key={p.num} data-step>
+						<span className="phase-dot" aria-hidden="true" />
 						<span className="phase-num">{p.num}</span>
 						<span className="eyebrow">{p.eyebrow}</span>
 						<h3>{p.title}</h3>
