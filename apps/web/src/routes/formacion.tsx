@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { ArrowUpRight } from 'lucide-react';
 import type { Route } from './+types/formacion';
 import { EcommerceApiError, getProducts } from '@/api/ecommerce-api';
+import { withoutBankDetails } from '@/lib/product-content';
 import { seo } from '@/lib/seo';
 import { HERO_IMAGE } from '@/constants/brand';
 import { ProductGrid } from '@/components/store/product-grid';
@@ -9,7 +10,8 @@ import { Words } from '@/components/motion/words';
 
 export async function loader() {
 	try {
-		return await getProducts({ limit: 100, exclude_types: 'subscription', sort_by: 'order', order: 'ASC' });
+		const r = await getProducts({ limit: 100, exclude_types: 'subscription', sort_by: 'order', order: 'ASC' });
+		return { ...r, products: r.products.map(withoutBankDetails) };
 	} catch (e) {
 		if (e instanceof EcommerceApiError && e.status === 404) {
 			return { count: 0, offset: 0, limit: 100, products: [] };

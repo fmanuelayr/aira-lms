@@ -41,7 +41,7 @@ export function Pathways() {
         <span className="path-link">Conocé SARA <ArrowUpRight /></span>
       </a>
 
-      <a className="pathway path-dark" href="#programas">
+      <a className="pathway path-dark" href="#organizaciones">
         <div className="path-top"><span className="path-emblem"><EmblemOrgs /></span><span className="path-number">03</span></div>
         <span className="eyebrow">PARA ORGANIZACIONES</span>
         <h3>Liderazgo<br />y cultura.</h3>

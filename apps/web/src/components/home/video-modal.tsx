@@ -9,11 +9,14 @@ const VIDEO_KICKER = 'SOLSTICIO 33 · 21/12';
 /* Se abre sola una vez por navegador; al cambiar el video, cambia la clave para que vuelva a aparecer. */
 const SEEN_KEY = 'aira-video-' + VIDEO_ID;
 const AUTO_OPEN_MS = 2600;
+/* Desde este momento (hora de Argentina) la ventana y su botón dejan de mostrarse. */
+export const VIDEO_UNTIL = new Date('2026-12-23T00:00:00-03:00').getTime();
+export const videoActive = (now = Date.now()) => now < VIDEO_UNTIL;
 const CLOSE_MS = 420;
 
 type Phase = 'closed' | 'open' | 'closing';
 
-export function VideoModal({ triggerLabel = 'Ver el mensaje' }: { triggerLabel?: string }) {
+export function VideoModal({ triggerLabel = 'Ver mensaje Solsticio 33' }: { triggerLabel?: string }) {
 	const [phase, setPhase] = useState<Phase>('closed');
 	const [mounted, setMounted] = useState(false);
 	const lastFocus = useRef<HTMLElement | null>(null);
@@ -32,6 +35,7 @@ export function VideoModal({ triggerLabel = 'Ver el mensaje' }: { triggerLabel?:
 	useEffect(() => { setMounted(true); }, []);
 
 	useEffect(() => {
+		if (!videoActive()) return;
 		let seen = false;
 		try { seen = localStorage.getItem(SEEN_KEY) === '1'; } catch { seen = true; }
 		if (seen) return;

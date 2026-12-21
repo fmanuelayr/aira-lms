@@ -349,3 +349,30 @@ const TYPE_LABELS: Record<string, string> = {
 };
 
 export const typeLabel = (type: string | undefined): string => TYPE_LABELS[type ?? ''] ?? 'Formación';
+
+/* Datos bancarios: nunca se muestran en el sitio aunque estén en la descripción de la tienda.
+   Se quita cada párrafo con banco, titular, CLABE, CBU, CVU, cuenta o alias, o con un número
+   de 10 o más dígitos, y en su lugar queda una sola línea que indica cómo obtenerlos. */
+const BANK_LINE = /^\s*(banco|beneficiari[oa]|titular|clabe|cbu|cvu|n[uú]mero de cuenta|cuenta|alias|transferencia al alias|swift|iban|routing)\b[^:]*:/i;
+export const BANK_NOTE = 'Los datos para la transferencia se comparten al confirmar tu inscripción.';
+
+export function hideBankDetails(html: string): string {
+	if (!html) return html;
+	let replacedInRun = false;
+	return html.replace(/<p\b[^>]*>([\s\S]*?)<\/p>/gi, (whole, inner: string) => {
+		const text = inner.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').trim();
+		const sensitive = !!text && (BANK_LINE.test(text) || /\d{10,}/.test(text.replace(/[\s-]/g, '')));
+		if (sensitive) {
+			if (replacedInRun) return '';
+			replacedInRun = true;
+			return `<p>${BANK_NOTE}</p>`;
+		}
+		if (text) replacedInRun = false;
+		return whole;
+	});
+}
+
+/** Copia del producto sin datos bancarios, para enviar desde el servidor a la página. */
+export function withoutBankDetails<T extends { description: string; seo?: { description: string } }>(p: T): T {
+	return { ...p, description: hideBankDetails(p.description), ...(p.seo ? { seo: { ...p.seo, description: hideBankDetails(`<p>${p.seo.description}</p>`).replace(/<\/?p>/g, '') } } : {}) };
+}

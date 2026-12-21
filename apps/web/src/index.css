@@ -667,3 +667,5 @@ body:has(.account-page){background:#fff}
 .pathway .path-link{margin-top:auto}
 @media(max-width:800px){.pathway{padding:24px 24px 26px}.path-emblem{width:46px;height:46px}.pathway h3{margin-top:14px}}
 @media(prefers-reduced-motion:reduce){.pathway:hover .path-emblem svg{transform:none}}
+/* Títulos sobre fondo oscuro: la parte suave del titular en arena clara, legible */
+.programs .soft-text{color:var(--yellow)}

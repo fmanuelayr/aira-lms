@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import type { Route } from './+types/producto.$handle';
 import { EcommerceApiError, getProductByHandle, getProducts, toPriceUnits } from '@/api/ecommerce-api';
 import { seo } from '@/lib/seo';
-import { parseProductDescription } from '@/lib/product-content';
+import { parseProductDescription, withoutBankDetails } from '@/lib/product-content';
 import { ProductPurchase } from '@/components/store/product-purchase';
 import { ProductSections } from '@/components/store/product-sections';
 import { ProductCard } from '@/components/store/product-grid';
@@ -18,10 +18,10 @@ export async function loader({ params }: Route.LoaderArgs) {
 		}
 
 		const related = await getProducts({ limit: 12, exclude_types: 'subscription', sort_by: 'order', order: 'ASC' })
-			.then(r => r.products.filter(x => x.id !== product.id && x.url_handle).slice(0, 3))
+			.then(r => r.products.filter(x => x.id !== product.id && x.url_handle).slice(0, 3).map(withoutBankDetails))
 			.catch(() => []);
 
-		return { product, related };
+		return { product: withoutBankDetails(product), related };
 	} catch (e) {
 		if (e instanceof EcommerceApiError && e.status === 404) {
 			throw new Response('No encontrado', { status: 404 });
