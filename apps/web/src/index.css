@@ -627,3 +627,43 @@ body:has(.account-page){background:#fff}
 @keyframes vmSink{from{opacity:1;transform:none}to{opacity:0;transform:translateY(18px) scale(.98)}}
 @media(max-width:700px){.hero-actions{gap:20px}.video-modal{padding:12px}.video-modal-panel{padding:18px}.video-modal-head{padding-bottom:16px;margin-bottom:16px;align-items:flex-start}.video-modal-head h2{font-size:21px;letter-spacing:-.6px}}
 @media(prefers-reduced-motion:reduce){.video-trigger-icon:after{display:none}}
+/* Caminos: tarjeta de S.A.R.A. Toma el azul de saraperformance.com llevado a pastel para convivir con el amarillo y el oscuro */
+.pathway p+p{margin-top:-12px}
+.pathway h3 .sara-tag{display:inline-block;vertical-align:middle;font-family:'Inter',sans-serif;font-size:10px;letter-spacing:1.6px;font-weight:600;color:#40596a;border:1px solid #40596a55;padding:5px 8px;margin-left:4px;position:relative;top:-3px}
+.path-sara{background:#d4dee1;color:var(--ink);border-color:#d4dee1;overflow:hidden;isolation:isolate}
+.path-sara:before{content:'';position:absolute;z-index:-1;width:340px;height:340px;right:-120px;bottom:-140px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,0) 68%);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.path-sara:hover:before{transform:scale(1.15)}
+.path-sara .eyebrow{color:#40596a;display:flex;align-items:center}
+.sara-dot{width:6px;height:6px;border-radius:50%;background:#7fa396;margin-right:9px;flex:none}
+.path-sara p{color:#4f5c61}
+.path-sara .path-number{color:#b3c3c8}
+.path-sara .path-link{border-color:#aebcc0}
+.path-sara:hover .path-link{color:#40596a}
+.path-sara h3{font-size:31px}
+/* Caminos: estructura enriquecida (emblema, lista, modelo SARA) */
+.pathway{--path-line:#bdbfb3;--path-mark:#20211e;padding:28px 31px 31px}
+.path-yellow{--path-line:#cbbd8a;--path-mark:#20211e}
+.path-sara{--path-line:#aebcc0;--path-mark:#40596a}
+.path-dark{--path-line:#4a4d44;--path-mark:var(--yellow)}
+.path-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:26px}
+.pathway .path-number{position:static;line-height:.8}
+.pathway .eyebrow{margin-top:0;line-height:1.7}
+.pathway h3{margin-top:16px}
+.path-emblem{width:54px;height:54px;display:block}
+.path-emblem svg{width:100%;height:100%;fill:none;stroke:var(--path-mark);stroke-width:1;opacity:.75;transition:transform 1.1s cubic-bezier(.2,.7,.2,1),opacity .4s}
+.path-emblem svg .fill{fill:var(--path-mark);stroke:none}
+.pathway:hover .path-emblem svg{transform:rotate(60deg);opacity:1}
+.path-list{list-style:none;padding:0;margin:4px 0 26px;font-size:11.5px}
+.path-list li{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--path-line)}
+
+.path-list li:before{content:'';width:5px;height:5px;border-radius:50%;background:var(--path-mark);opacity:.7;flex:none;transition:transform .4s}
+.pathway:hover .path-list li:before{transform:scale(1.4)}
+.path-dark .path-list li{color:#d9d9ce}
+.sara-model{margin:4px 0 26px}
+.sara-model-label{display:block;font-size:9px;letter-spacing:1.4px;font-weight:600;color:#40596a;margin-bottom:12px}
+.sara-model ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sara-model li{font-size:10.5px;padding:8px 6px;text-align:center;border:1px solid #aebcc0;background:#ffffff40;transition:background .3s,border-color .3s}
+.pathway:hover .sara-model li{background:#ffffff70}
+.pathway .path-link{margin-top:auto}
+@media(max-width:800px){.pathway{padding:24px 24px 26px}.path-emblem{width:46px;height:46px}.pathway h3{margin-top:14px}}
+@media(prefers-reduced-motion:reduce){.pathway:hover .path-emblem svg{transform:none}}
