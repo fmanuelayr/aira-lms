@@ -100,10 +100,39 @@ export function ProductPurchase({ product: p, content }: { product: Product; con
 				<button className="btn btn-yellow buy-button" disabled={!canBuy} onClick={add}>{added ? 'Añadido al carrito' : 'Añadir al carrito'} <ArrowUpRight size={18} /></button>
 				{added && <p className="success-message" role="status">Propuesta añadida. <Link to="/carrito" className="text-link">Ir al carrito</Link></p>}
 				{!p.purchasable && <p className="notice">Esta propuesta no está disponible para compra.</p>}
-				<ul className="buy-notes">
-					<li>El acceso a los materiales lo habilita el equipo una vez verificado el pago.</li>
-					<li>Propuesta de demostración: consulta las condiciones antes de comprar.</li>
-				</ul>
+				<section className="buy-legal" aria-labelledby="buy-legal-title">
+	<h2 id="buy-legal-title">Términos y condiciones de compra</h2>
+
+	<p>
+		Al realizar la compra de este servicio o producto, la persona compradora
+		declara que ha leído y acepta los siguientes términos y condiciones:
+	</p>
+
+	<ul className="buy-notes">
+		<li>
+			El acceso a los materiales o servicios se habilita una vez verificado
+			el pago.
+		</li>
+		<li>
+			La compra corresponde al producto o servicio seleccionado, según sus
+			características, precio y modalidad de contratación.
+		</li>
+		<li>
+			Las condiciones específicas de cada producto o servicio se informan
+			antes de finalizar la compra.
+		</li>
+	</ul>
+
+	<div className="buy-legal-data">
+		<h3>Datos legales del prestador</h3>
+		<p>
+			<strong>Nombre legal:</strong> Francisco Manuel Ayr
+		</p>
+		<p>
+			<strong>Número de documento:</strong> 32313424
+		</p>
+	</div>
+</section>
 				<Link to="/login" className="text-link">Crear mi espacio de aprendizaje <ArrowUpRight size={16} /></Link>
 			</aside>
 
